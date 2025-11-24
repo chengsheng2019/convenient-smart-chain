@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using SmartConv.IServices;
+using SmartConvModel;
 using SmartConvModel.LocalModel;
 using SqlSugar;
 
@@ -14,6 +15,9 @@ namespace SmartConv.Controllers
     public class storeController : ControllerBase
     {
         public readonly ISqlSugarClient db;//链接数据库
+
+        RelusrMessage re = new RelusrMessage();
+
 
         public storeController(ISqlSugarClient _db)
         {
@@ -29,9 +33,12 @@ namespace SmartConv.Controllers
         /// <param name="limit">每页显示的数据</param>
         /// <returns></returns>
         [HttpGet]
-        [Route("Getstore")]
+
+        [Route("查询门店")]
         public async Task<object> Getstore(int OrgId = 0, string name = "", int page = 1, int limit = 10)
+
         {
+        
             string sql = $@"
            WITH RECURSIVE RecursiveNodes AS (
            -- 锚点：直接子节点
@@ -46,12 +53,12 @@ namespace SmartConv.Controllers
    ";
             // 执行查询
             var childOrgs = db.Ado.SqlQuery<int>(sql, new { ParentId = OrgId }).ToList();
-            var result =await db.Queryable<organizationstructure, store>((org, s) =>
+            var result = db.Queryable<organizationstructure, store>((org, s) =>
                 // 关联条件：员工的OrgId = 机构的Id
                 org.Id == s.OrgId
                 // 筛选条件：只包含子机构（机构Id在childOrgIds中）
                 && childOrgs.Contains(org.Id)
-            ).ToListAsync();
+            ).ToList();
             return result;
         }
         /// <summary>
@@ -87,8 +94,23 @@ namespace SmartConv.Controllers
         [Route("Updatestore")]
         public async Task<object> Updatestore([FromBody] store store)
         {
-            var result = await db.Updateable(store).ExecuteCommandAsync();
-            return result;
-        }
+                try
+                {
+                    var result = await db.Updateable(store).ExecuteCommandAsync();
+
+                    return Ok(result);
+
+                }
+                catch (Exception ex)
+                {
+
+                    re.code = 500;
+                    re.message = "服务器内部错误";
+                    re.data = null;
+                    re.error = ex.ToString();
+                    return Ok(re);
+                }
+              
+             }
     }
 }
