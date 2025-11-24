@@ -41,9 +41,9 @@ namespace SmartConv.Controllers
             {
 
                 re.code = 500;
-                re.message = "success";
-                re.data = ex.ToString();
-                re.error = "服务器内部错误";
+                re.message = "服务器内部错误";
+                re.data = null;
+                re.error = ex.ToString();
                 return Ok(re);
 
             }
@@ -70,9 +70,9 @@ namespace SmartConv.Controllers
             {
 
                 re.code = 500;
-                re.message = "success";
-                re.data = ex.ToString();
-                re.error = "服务器内部错误";
+                re.message = "服务器内部错误";
+                re.data = null;
+                re.error = ex.ToString();
                 return Ok(re);
 
             }
@@ -111,9 +111,9 @@ namespace SmartConv.Controllers
             catch (Exception ex)
             {
                 re.code = 500;
-                re.message = "success";
-                re.data = ex.ToString();
-                re.error = "服务器内部错误";
+                re.message = "服务器内部错误";
+                re.data = null;
+                re.error = ex.ToString();
                 return Ok(re);
 
             }
@@ -141,9 +141,9 @@ namespace SmartConv.Controllers
             {
 
                 re.code = 500;
-                re.message = "success";
-                re.data = ex.ToString();
-                re.error = "服务器内部错误";
+                re.message = "服务器内部错误";
+                re.data = null;
+                re.error = ex.ToString();
                 return Ok(re);
 
             }
@@ -190,9 +190,9 @@ namespace SmartConv.Controllers
             {
 
                 re.code = 500;
-                re.message = "success";
-                re.data = ex.ToString();
-                re.error = "服务器内部错误";
+                re.message = "服务器内部错误";
+                re.data = null;
+                re.error = ex.ToString();
                 return Ok(re);
 
             }
