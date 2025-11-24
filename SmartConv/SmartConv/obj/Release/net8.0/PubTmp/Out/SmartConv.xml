@@ -1,0 +1,183 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>SmartConv</name>
+    </assembly>
+    <members>
+        <member name="M:SmartConv.Controllers.CategoryitemsController.GetAllCategoryitems(System.String)">
+             <summary>
+            查询字典
+             </summary>
+             <param name="tableName">英文的表名</param>
+             <returns></returns>
+        </member>
+        <member name="T:SmartConv.Controllers.LoginController">
+            <summary>
+            登录
+            </summary>
+        </member>
+        <member name="M:SmartConv.Controllers.LoginController.Login(System.String,System.String)">
+            <summary>
+            登录
+            </summary>
+            <param name="username">手机号/邮箱</param>
+            <param name="password">密码</param>
+            <returns>登录成功</returns>
+        </member>
+        <member name="M:SmartConv.Controllers.OrganizationstructureController.GetAllOrganizationstructure">
+            <summary>
+            获取所有组织架构
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:SmartConv.Controllers.OrganizationstructureController.AddOrganizationstructure(SmartConvModel.LocalModel.organizationstructure)">
+            <summary>
+            添加组织机构
+            </summary>
+            <param name="o"></param>
+            <returns></returns>
+        </member>
+        <member name="M:SmartConv.Controllers.OrganizationstructureController.GetOrganizationstructureByName(System.String)">
+            <summary>
+            判断组织机构是否存在
+            </summary>
+            <param name="o"></param>
+            <returns></returns>
+        </member>
+        <member name="M:SmartConv.Controllers.OrganizationstructureController.UpdateOrganizationstructure(SmartConvModel.LocalModel.organizationstructure)">
+            <summary>
+            修改组织机构
+            </summary>
+            <param name="o"></param>
+            <returns></returns>
+        </member>
+        <member name="M:SmartConv.Controllers.OrganizationstructureController.DeleteOrganizationstructure(System.Int32)">
+            <summary>
+            删除组织机构
+            </summary>
+            <param name="o"></param>
+            <returns></returns>
+        </member>
+        <member name="M:SmartConv.Controllers.RoleController.GetAllRoleByName(System.String)">
+            <summary>
+             判断角色是否存在
+            </summary>
+            <param name="name"></param>
+            <returns></returns>
+        </member>
+        <member name="M:SmartConv.Controllers.RoleController.GetAllrole">
+            <summary>
+            查询所有角色
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:SmartConv.Controllers.RoleController.Addrole(SmartConvModel.LocalModel.role)">
+            <summary>
+            添加角色
+            </summary>
+            <param name="o"></param>
+            <returns></returns>
+        </member>
+        <member name="M:SmartConv.Controllers.RoleController.Updaterole(SmartConvModel.LocalModel.role)">
+            <summary>
+            修改角色
+            </summary>
+            <param name="o"></param>
+            <returns></returns>
+        </member>
+        <member name="M:SmartConv.Controllers.RoleController.Deleterole(System.Int32)">
+            <summary>
+            删除角色
+            </summary>
+            <param name="o"></param>
+            <returns></returns>
+        </member>
+        <member name="M:SmartConv.Controllers.RoleController.setOrganizationstructure(SmartConvModel.Model.setOrg)">
+            <summary>
+            设置角色权限
+            </summary>
+            <param name="s"></param>
+            <returns></returns>
+        </member>
+        <member name="M:SmartConv.Controllers.RoleController.GetRoleResourceWithOrg(System.Int32)">
+            <summary>
+            编辑角色权限,如果有角色权限就选中
+            </summary>
+            <param name="roleId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:SmartConv.Controllers.SatffController.GetStaffByOrganizationstructure(System.Int32,System.Int32,System.Int32,System.String,System.Int32)">
+            <summary>
+             根据组织架构查询用户信息
+            </summary>
+            <param name="page">当前页码</param>
+            <param name="limit">显示行数</param>
+            <param name="OrgId">组织机构编码</param>
+            <param name="UserName">姓名</param>
+            <param name="Approved">审核状态</param>
+            <returns></returns>
+        </member>
+        <member name="M:SmartConv.Controllers.SatffController.Register(SmartConvModel.LocalModel.staff)">
+            <summary>
+            注册
+            </summary>
+            <param name="s">用户对象</param>
+            <returns></returns>
+        </member>
+        <member name="M:SmartConv.Controllers.SatffController.AddStaff(SmartConvModel.Model.AddStaff)">
+            <summary>
+            添加用户
+            </summary>
+            <param name="sa">用户对象，jie</param>
+            <returns></returns>
+        </member>
+        <member name="M:SmartConv.Controllers.SatffController.SetDisable(System.Int32)">
+            <summary>
+            设置启用禁用
+            </summary>
+            <param name="sid"></param>
+            <returns></returns>
+        </member>
+        <member name="M:SmartConv.Controllers.SatffController.UpdatePasssword(SmartConvModel.LocalModel.staff)">
+            <summary>
+            修改密码
+            </summary>
+            <param name="s"></param>
+            <returns></returns>
+        </member>
+        <member name="M:SmartConv.Controllers.SatffController.setStaffRole(SmartConvModel.Model.setStaffRole)">
+            <summary>
+            给用户设置角色权限
+            </summary>
+            <param name="s"></param>
+            <returns></returns>
+        </member>
+        <member name="M:SmartConv.Controllers.systemresourcemoduleController.GetAllsystemresourcemodule">
+            <summary>
+            获取所有系统权限
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:SmartConv.Controllers.systemresourcemoduleController.Addsystemresourcemodule(SmartConvModel.LocalModel.systemresourcemodule)">
+            <summary>
+            添加系统权限
+            </summary>
+            <param name="o"></param>
+            <returns></returns>
+        </member>
+        <member name="M:SmartConv.Controllers.systemresourcemoduleController.Updatesystemresourcemodule(SmartConvModel.LocalModel.systemresourcemodule)">
+            <summary>
+            修改系统权限
+            </summary>
+            <param name="o"></param>
+            <returns></returns>
+        </member>
+        <member name="M:SmartConv.Controllers.systemresourcemoduleController.Deletesystemresourcemodule(System.Int32)">
+            <summary>
+            删除系统权限
+            </summary>
+            <param name="o"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

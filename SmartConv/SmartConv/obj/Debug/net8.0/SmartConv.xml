@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>SmartConv</name>
+    </assembly>
+    <members>
+        <member name="T:SmartConv.Controllers.LoginController">
+            <summary>
+            登录
+            </summary>
+        </member>
+        <member name="M:SmartConv.Controllers.LoginController.Index(System.String,System.String)">
+            <summary>
+            登录
+            </summary>
+            <param name="username">手机号/邮箱</param>
+            <param name="password">密码</param>
+            <returns>登录成功</returns>
+        </member>
+        <member name="M:SmartConv.Controllers.OrganizationstructureController.GetAllOrganizationstructure">
+            <summary>
+            获取所有组织架构
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:SmartConv.Controllers.SatffController.GetStaffByOrganizationstructure(System.Int32,System.Int32,System.Int32)">
+            <summary>
+            获取所有组织架构
+            </summary>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

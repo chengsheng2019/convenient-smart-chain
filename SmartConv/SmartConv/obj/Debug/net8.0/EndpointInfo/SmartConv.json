@@ -1,0 +1,99 @@
+{
+  "openapi": "3.0.4",
+  "info": {
+    "title": "管理员",
+    "description": "RESTful API",
+    "version": "v1"
+  },
+  "paths": {
+    "/Login/Login": {
+      "get": {
+        "tags": [
+          "Login"
+        ],
+        "summary": "登录",
+        "parameters": [
+          {
+            "name": "username",
+            "in": "query",
+            "description": "手机号/邮箱",
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          {
+            "name": "password",
+            "in": "query",
+            "description": "密码",
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/Organizationstructure/GetAllOrganizationstructure": {
+      "get": {
+        "tags": [
+          "Organizationstructure"
+        ],
+        "summary": "获取所有组织架构",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/Satff/GetStaffByOrganizationstructure": {
+      "get": {
+        "tags": [
+          "Satff"
+        ],
+        "summary": "获取所有组织架构",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 10
+            }
+          },
+          {
+            "name": "OrgId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "components": { }
+}

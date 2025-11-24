@@ -1,0 +1,12 @@
+E:\顾翔冷柜系统\源码\SmartConv\SmartConvModel\bin\Release\net8.0\SmartConvModel.deps.json
+E:\顾翔冷柜系统\源码\SmartConv\SmartConvModel\bin\Release\net8.0\SmartConvModel.dll
+E:\顾翔冷柜系统\源码\SmartConv\SmartConvModel\bin\Release\net8.0\SmartConvModel.pdb
+E:\顾翔冷柜系统\源码\SmartConv\SmartConvModel\obj\Release\net8.0\SmartConvModel.csproj.AssemblyReference.cache
+E:\顾翔冷柜系统\源码\SmartConv\SmartConvModel\obj\Release\net8.0\SmartConvModel.GeneratedMSBuildEditorConfig.editorconfig
+E:\顾翔冷柜系统\源码\SmartConv\SmartConvModel\obj\Release\net8.0\SmartConvModel.AssemblyInfoInputs.cache
+E:\顾翔冷柜系统\源码\SmartConv\SmartConvModel\obj\Release\net8.0\SmartConvModel.AssemblyInfo.cs
+E:\顾翔冷柜系统\源码\SmartConv\SmartConvModel\obj\Release\net8.0\SmartConvModel.csproj.CoreCompileInputs.cache
+E:\顾翔冷柜系统\源码\SmartConv\SmartConvModel\obj\Release\net8.0\SmartConvModel.dll
+E:\顾翔冷柜系统\源码\SmartConv\SmartConvModel\obj\Release\net8.0\refint\SmartConvModel.dll
+E:\顾翔冷柜系统\源码\SmartConv\SmartConvModel\obj\Release\net8.0\SmartConvModel.pdb
+E:\顾翔冷柜系统\源码\SmartConv\SmartConvModel\obj\Release\net8.0\ref\SmartConvModel.dll

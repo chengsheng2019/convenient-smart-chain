@@ -1,0 +1,11 @@
+E:\顾翔冷柜系统\源码\SmartConv\SmartConv.IServices\bin\Debug\net8.0\SmartConv.IServices.deps.json
+E:\顾翔冷柜系统\源码\SmartConv\SmartConv.IServices\bin\Debug\net8.0\SmartConv.IServices.dll
+E:\顾翔冷柜系统\源码\SmartConv\SmartConv.IServices\bin\Debug\net8.0\SmartConv.IServices.pdb
+E:\顾翔冷柜系统\源码\SmartConv\SmartConv.IServices\obj\Debug\net8.0\SmartConv.IServices.GeneratedMSBuildEditorConfig.editorconfig
+E:\顾翔冷柜系统\源码\SmartConv\SmartConv.IServices\obj\Debug\net8.0\SmartConv.IServices.AssemblyInfoInputs.cache
+E:\顾翔冷柜系统\源码\SmartConv\SmartConv.IServices\obj\Debug\net8.0\SmartConv.IServices.AssemblyInfo.cs
+E:\顾翔冷柜系统\源码\SmartConv\SmartConv.IServices\obj\Debug\net8.0\SmartConv.IServices.csproj.CoreCompileInputs.cache
+E:\顾翔冷柜系统\源码\SmartConv\SmartConv.IServices\obj\Debug\net8.0\SmartConv.IServices.dll
+E:\顾翔冷柜系统\源码\SmartConv\SmartConv.IServices\obj\Debug\net8.0\refint\SmartConv.IServices.dll
+E:\顾翔冷柜系统\源码\SmartConv\SmartConv.IServices\obj\Debug\net8.0\SmartConv.IServices.pdb
+E:\顾翔冷柜系统\源码\SmartConv\SmartConv.IServices\obj\Debug\net8.0\ref\SmartConv.IServices.dll
