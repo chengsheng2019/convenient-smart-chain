@@ -7,9 +7,10 @@ using SqlSugar;
 
 namespace SmartConv.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("store")]
     [ApiController]
     [EnableCors("any")]
+    
     public class storeController : ControllerBase
     {
         public readonly ISqlSugarClient db;//链接数据库
@@ -20,6 +21,7 @@ namespace SmartConv.Controllers
       
         }
         [HttpGet]
+        [Route("查询门店")]
         public async Task<object> Getstore(int OrgId = 0, string name = "", int page = 1, int limit = 10)
         {
             string sql = $@"
