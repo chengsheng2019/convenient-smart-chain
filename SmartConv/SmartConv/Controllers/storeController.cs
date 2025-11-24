@@ -10,18 +10,26 @@ namespace SmartConv.Controllers
     [Route("store")]
     [ApiController]
     [EnableCors("any")]
-    
+
     public class storeController : ControllerBase
     {
         public readonly ISqlSugarClient db;//链接数据库
-    
+
         public storeController(ISqlSugarClient _db)
         {
             db = _db;
-      
+
         }
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="OrgId">门店所属机构</param>
+        /// <param name="name">门店名称</param>
+        /// <param name="page">页码数</param>
+        /// <param name="limit">每页显示的数据</param>
+        /// <returns></returns>
         [HttpGet]
-        [Route("查询门店")]
+        [Route("Getstore")]
         public async Task<object> Getstore(int OrgId = 0, string name = "", int page = 1, int limit = 10)
         {
             string sql = $@"
@@ -38,12 +46,48 @@ namespace SmartConv.Controllers
    ";
             // 执行查询
             var childOrgs = db.Ado.SqlQuery<int>(sql, new { ParentId = OrgId }).ToList();
-            var result = db.Queryable<organizationstructure, store>((org, s) =>
+            var result =await db.Queryable<organizationstructure, store>((org, s) =>
                 // 关联条件：员工的OrgId = 机构的Id
                 org.Id == s.OrgId
                 // 筛选条件：只包含子机构（机构Id在childOrgIds中）
                 && childOrgs.Contains(org.Id)
-            ).ToList();
+            ).ToListAsync();
+            return result;
+        }
+        /// <summary>
+        /// 删除门店
+        /// </summary>
+        /// <param name="id">需要删除门店的id</param>
+        /// <returns></returns>
+        [HttpDelete]
+        [Route("Deletestore")]
+        public async Task<object> Deletestore(int id)
+        {
+            var result = await db.Deleteable<store>(new store() { SId = id }).ExecuteCommandAsync();
+            return result;
+        }
+        /// <summary>
+        /// 添加门店
+        /// </summary>
+        /// <param name="store">需要添加的门店的信息</param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("Addstore")]
+        public async Task<object> Addstore([FromBody] store store)
+        {
+            var result = await db.Insertable(store).ExecuteCommandAsync();
+            return result;
+        }
+        /// <summary>
+        /// 修改门店
+        /// </summary>
+        /// <param name="store">需要修改门店的信息</param>
+        /// <returns></returns>
+        [HttpPut]
+        [Route("Updatestore")]
+        public async Task<object> Updatestore([FromBody] store store)
+        {
+            var result = await db.Updateable(store).ExecuteCommandAsync();
             return result;
         }
     }
