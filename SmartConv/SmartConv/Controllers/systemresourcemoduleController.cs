@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using SmartConvModel;
 using SmartConvModel.LocalModel;
 using SqlSugar;
 
@@ -14,6 +15,7 @@ namespace SmartConv.Controllers
     public class systemresourcemoduleController : ControllerBase
     {
         public readonly ISqlSugarClient db;//链接数据库
+        RelusrMessage re = new RelusrMessage();
 
         public systemresourcemoduleController(ISqlSugarClient _db)
         {
@@ -27,9 +29,21 @@ namespace SmartConv.Controllers
         [Route("GetAllsystemresourcemodule")]
         public async Task<object> GetAllsystemresourcemodule()
         {
+            try { 
             var list = await db.Queryable<systemresourcemodule>().ToListAsync();
             return list;
         }
+            catch (Exception ex)
+            {
+
+                re.code = 500;
+                re.message = "服务器内部错误";
+                re.data = null;
+                re.error = ex.ToString();
+                return Ok(re);
+
+    }
+}
         /// <summary>
         /// 添加系统权限
         /// </summary>
@@ -37,12 +51,23 @@ namespace SmartConv.Controllers
         /// <returns></returns>
         [HttpPost]
         [Route("Addsystemresourcemodule")]
-        public async Task<bool> Addsystemresourcemodule(systemresourcemodule o)
+        public async Task<IActionResult> Addsystemresourcemodule(systemresourcemodule o)
         {
+            try { 
             int i = await db.Insertable(o).ExecuteCommandAsync(); //都是参数化实现
-            return i > 0;
-
+            return Ok(i > 0);
         }
+            catch (Exception ex)
+            {
+
+                re.code = 500;
+                re.message = "服务器内部错误";
+                re.data = null;
+                re.error = ex.ToString();
+                return Ok(re);
+
+    }
+}
         /// <summary>
         /// 修改系统权限
         /// </summary>
@@ -50,12 +75,24 @@ namespace SmartConv.Controllers
         /// <returns></returns>
         [HttpPut]
         [Route("Updatesystemresourcemodule")]
-        public async Task<bool> Updatesystemresourcemodule(systemresourcemodule o)
+        public async Task<IActionResult> Updatesystemresourcemodule(systemresourcemodule o)
         {
+            try { 
             int i = await db.Updateable(o).ExecuteCommandAsync(); //都是参数化实现
-            return i > 0;
-
+            return Ok(i > 0);
         }
+            catch (Exception ex)
+            {
+
+                re.code = 500;
+                re.message = "服务器内部错误";
+                re.data = null;
+                re.error = ex.ToString();
+                return Ok(re);
+
+    }
+
+}
         /// <summary>
         /// 删除系统权限
         /// </summary>
@@ -63,8 +100,9 @@ namespace SmartConv.Controllers
         /// <returns></returns>
         [HttpDelete]
         [Route("Deletesystemresourcemodule")]
-        public async Task<bool> Deletesystemresourcemodule(int orgId)
+        public async Task<IActionResult> Deletesystemresourcemodule(int orgId)
         {
+            try { 
             // 1. 定义递归CTE，命名为RecursiveNodes（与表名区分）
             // 2. 添加RECURSIVE关键字支持递归
             // 3. 递归成员关联CTE结果（r指代RecursiveNodes）
@@ -85,7 +123,18 @@ namespace SmartConv.Controllers
             // 使用异步方法执行，参数化查询避免注入
             var deleteCount = await db.Ado.ExecuteCommandAsync(deleteSql, new { ParentId = orgId });
             deleteCount= db.Deleteable<systemresourcemodule>().In(1).ExecuteCommand();
-            return deleteCount > 0;
+            return Ok(deleteCount > 0);
         }
+            catch (Exception ex)
+            {
+
+                re.code = 500;
+                re.message = "服务器内部错误";
+                re.data = null;
+                re.error = ex.ToString();
+                return Ok(re);
+
+    }
+}
     }
 }

@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using SmartConv.IServices;
+using SmartConvModel;
 using SmartConvModel.LocalModel;
 using SqlSugar;
 
@@ -14,7 +15,8 @@ namespace SmartConv.Controllers
     public class storeController : ControllerBase
     {
         public readonly ISqlSugarClient db;//链接数据库
-    
+        RelusrMessage re = new RelusrMessage();
+
         public storeController(ISqlSugarClient _db)
         {
             db = _db;
@@ -22,8 +24,9 @@ namespace SmartConv.Controllers
         }
         [HttpGet]
         [Route("查询门店")]
-        public async Task<object> Getstore(int OrgId = 0, string name = "", int page = 1, int limit = 10)
+        public async Task<IActionResult> Getstore(int OrgId = 0, string name = "", int page = 1, int limit = 10)
         {
+            try { 
             string sql = $@"
            WITH RECURSIVE RecursiveNodes AS (
            -- 锚点：直接子节点
@@ -44,7 +47,18 @@ namespace SmartConv.Controllers
                 // 筛选条件：只包含子机构（机构Id在childOrgIds中）
                 && childOrgs.Contains(org.Id)
             ).ToList();
-            return result;
+            return Ok(result);
         }
+            catch (Exception ex)
+            {
+
+                re.code = 500;
+                re.message = "服务器内部错误";
+                re.data = null;
+                re.error = ex.ToString();
+                return Ok(re);
+
+    }
+}
     }
 }

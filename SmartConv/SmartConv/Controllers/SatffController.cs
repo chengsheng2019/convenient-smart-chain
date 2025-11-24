@@ -40,9 +40,11 @@ namespace SmartConv.Controllers
         [Route("GetStaffByOrganizationstructure")]
         public async Task<object> GetStaffByOrganizationstructure(int page = 1, int limit = 10, int OrgId = 0, string UserName = "", int Approved = 0)
         {
-            //   
-            // 完整SQL：定义CTE后，必须有主查询（SELECT ... FROM RecursiveNodes）
-            string sql = $@"
+            try
+            {
+                //   
+                // 完整SQL：定义CTE后，必须有主查询（SELECT ... FROM RecursiveNodes）
+                string sql = $@"
         WITH RECURSIVE RecursiveNodes AS (
             -- 锚点：直接子节点
             SELECT * FROM organizationstructure WHERE ParentId = @ParentId
@@ -92,6 +94,17 @@ namespace SmartConv.Controllers
             re.data = result;
             re.error = null;
             return Ok(re);
+            }
+            catch (Exception ex)
+            {
+
+                re.code = 500;
+                re.message = "服务器内部错误";
+                re.data = null;
+                re.error = ex.ToString();
+                return Ok(re);
+
+            }
 
 
         }
@@ -105,15 +118,27 @@ namespace SmartConv.Controllers
 
         public async Task<IActionResult> Register(staff s)
         {
-            int i = await db.Insertable(s).ExecuteCommandAsync(); //都是参数化实现
+            try
+            {
+                int i = await db.Insertable(s).ExecuteCommandAsync(); //都是参数化实现
 
             re.code = 0;
             re.message = "success";
             re.data = i > 0;
             re.error = null;
             return Ok(re);
-
         }
+            catch (Exception ex)
+            {
+
+                re.code = 500;
+                re.message = "服务器内部错误";
+                re.data = null;
+                re.error = ex.ToString();
+                return Ok(re);
+
+            }
+}
         /// <summary>
         /// 添加用户
         /// </summary>
@@ -124,7 +149,9 @@ namespace SmartConv.Controllers
 
         public async Task<IActionResult> AddStaff(AddStaff sa)
         {
-            string pwd = encryptHelper.Encode(sa.PassWord);
+    try
+    {
+        string pwd = encryptHelper.Encode(sa.PassWord);
             staff s = new staff()
             {
                 Sex = sa.Sex,
@@ -163,12 +190,25 @@ namespace SmartConv.Controllers
             re.error = null;
             return Ok(re);
         }
+            catch (Exception ex)
+            {
+
+                re.code = 500;
+                re.message = "服务器内部错误";
+                re.data = null;
+                re.error = ex.ToString();
+                return Ok(re);
+
+            }
+}
         [HttpPut]
         [Route("UpdateStaff")]
 
         public async Task<IActionResult> UpdateStaff(AddStaff sa)
         {
-            string pwd = encryptHelper.Encode(sa.PassWord);
+            try
+            {
+                string pwd = encryptHelper.Encode(sa.PassWord);
             staff s = new staff()
             {
                 Sex = sa.Sex,
@@ -206,6 +246,17 @@ namespace SmartConv.Controllers
             re.data = i > 0;
             re.error = null;
             return Ok(re);
+            }
+            catch (Exception ex)
+            {
+
+                re.code = 500;
+                re.message = "服务器内部错误";
+                re.data = null;
+                re.error = ex.ToString();
+                return Ok(re);
+
+            }
         }
         /// <summary>
         /// 设置启用禁用
@@ -235,9 +286,9 @@ namespace SmartConv.Controllers
             {
 
                 re.code = 500;
-                re.message = "success";
-                re.data = ex.ToString();
-                re.error = "服务器内部错误";
+                re.message = "服务器内部错误";
+                re.data = null;
+                re.error = ex.ToString();
                 return Ok(re);
 
             }
@@ -271,9 +322,9 @@ namespace SmartConv.Controllers
             {
 
                 re.code = 500;
-                re.message = "success";
-                re.data = ex.ToString();
-                re.error = "服务器内部错误";
+                re.message = "服务器内部错误";
+                re.data = null;
+                re.error = ex.ToString();
                 return Ok(re);
             }
 
@@ -306,9 +357,9 @@ namespace SmartConv.Controllers
             {
 
                 re.code = 500;
-                re.message = "success";
-                re.data = ex.ToString();
-                re.error = "服务器内部错误";
+                re.message = "服务器内部错误";
+                re.data = null;
+                re.error = ex.ToString();
                 return Ok(re);
             }
         }

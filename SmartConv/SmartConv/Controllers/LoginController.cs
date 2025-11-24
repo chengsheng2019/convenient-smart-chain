@@ -96,10 +96,10 @@ namespace SmartConv.Controllers
             }
             catch (Exception ex)
             {
-                re.code = 0;
-                re.message = "fail";
-                re.data = ex.Message;
-                re.error = "500";
+                re.code = 500;
+                re.message = "服务器内部错误";
+                re.data = null;
+                re.error = ex.ToString();
                 return Ok(re);
             }
 
