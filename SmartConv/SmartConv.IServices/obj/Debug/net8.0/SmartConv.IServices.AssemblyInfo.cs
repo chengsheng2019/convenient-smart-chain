@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SmartConv.IServices")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7350b637ccc3e649531ca43c1f79974b43b2f941")]
 [assembly: System.Reflection.AssemblyProductAttribute("SmartConv.IServices")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SmartConv.IServices")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
