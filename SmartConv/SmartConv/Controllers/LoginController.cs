@@ -21,10 +21,12 @@ namespace SmartConv.Controllers
     {
         public readonly ISqlSugarClient db;//链接数据库
         public readonly IEncryptHelper encryptHelper;
-        public LoginController(ISqlSugarClient _db, IEncryptHelper _encryptHelper)
+        public readonly IAuthenticateService auth;
+        public LoginController(ISqlSugarClient _db, IEncryptHelper _encryptHelper, IAuthenticateService _auth)
         {
             db = _db;
             encryptHelper = _encryptHelper;
+            auth = _auth;
         }
         /// <summary>
         /// 登录
@@ -77,11 +79,21 @@ namespace SmartConv.Controllers
                     }
                     else
                     {
-                        re.code = 0;
-                        re.message = "success";
-                        re.data = staff;
-                        re.error = null;
-                        return Ok(re);
+                        string token;
+                        if (auth.IsAuthenticated(staff, out token))
+                        {
+                            re.code = 0;
+                            re.message = "success";
+                            re.data = new { data=staff,token=token};
+                            re.error = null;
+                            return Ok(re);
+
+                        }
+                        else
+                        {
+                            return Ok(1);
+                        }
+                        
                     }
 
                 }
