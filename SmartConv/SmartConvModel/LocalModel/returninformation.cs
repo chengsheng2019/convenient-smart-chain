@@ -8,33 +8,34 @@ namespace SmartConvModel.LocalModel
     ///<summary>
     ///
     ///</summary>
-    [SugarTable("companyregional")]
-    public partial class companyregional
+    [SugarTable("returninformation")]
+    public partial class returninformation
     {
-           public companyregional(){
+           public returninformation(){
 
 
            }
            /// <summary>
            /// Desc:
            /// Default:
-           /// Nullable:True
+           /// Nullable:False
            /// </summary>           
-           public int? CId {get;set;}
+           [SugarColumn(IsPrimaryKey=true,IsIdentity=true)]
+           public int code {get;set;}
 
            /// <summary>
            /// Desc:
            /// Default:
            /// Nullable:True
            /// </summary>           
-           public string? Name {get;set;}
+           public string? type {get;set;}
 
            /// <summary>
            /// Desc:
            /// Default:
            /// Nullable:True
            /// </summary>           
-           public string? Code {get;set;}
+           public string? message {get;set;}
 
     }
 }
