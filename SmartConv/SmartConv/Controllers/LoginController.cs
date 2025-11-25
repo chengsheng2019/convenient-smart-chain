@@ -82,8 +82,8 @@ namespace SmartConv.Controllers
                         string token;
                         if (auth.IsAuthenticated(staff, out token))
                         {
-                            re.code = 1;
-                            re.message = "请求成功";
+                            re.code = 0;
+                            re.message = "success";
                             re.data = new { data = staff, token = token };
                             re.error = null;
                             return Ok(re);
@@ -108,7 +108,7 @@ namespace SmartConv.Controllers
             }
             catch (Exception ex)
             {
-                re.code = 0;
+                re.code = 10001;
                 re.message = "fail";
                 re.data = ex.Message;
                 re.error = "500";

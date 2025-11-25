@@ -31,7 +31,7 @@ namespace SmartConv.Controllers
             try
             {
                 var list = await db.Queryable<organizationstructure>().ToListAsync();
-                re.code = 1;
+                re.code = 0;
                 re.message = "请求成功";
                 re.data = list;
                 re.error = null;
@@ -60,7 +60,7 @@ namespace SmartConv.Controllers
             try
             {
                 int i = await db.Insertable(o).ExecuteCommandAsync(); //都是参数化实现
-                re.code = 6;
+              re.code = 0;
                 re.message = "添加成功";
                 re.data = i > 0;
                 re.error = null;
@@ -93,7 +93,7 @@ namespace SmartConv.Controllers
                 var list = await db.Queryable<role>().Where(r => r.Name == name).FirstAsync();
                 if (list == null)
                 {
-                    re.code = 1;
+                    re.code = 0;
                     re.message = "请求成功";
                     re.data = false;
                     re.error = null;
@@ -101,7 +101,7 @@ namespace SmartConv.Controllers
                 }
                 else
                 {
-                    re.code = 1;
+                    re.code = 0;
                     re.message = "请求成功";
                     re.data = true;
                     re.error = null;
@@ -131,7 +131,7 @@ namespace SmartConv.Controllers
             try
             {
                 int i = await db.Updateable(o).ExecuteCommandAsync(); //都是参数化实现
-                re.code = 7;
+             re.code = 0;
                 re.message = "修改成功";
                 re.data = i > 0;
                 re.error = null;
@@ -180,7 +180,7 @@ namespace SmartConv.Controllers
                 // 使用异步方法执行，参数化查询避免注入
                 var deleteCount = await db.Ado.ExecuteCommandAsync(deleteSql, new { ParentId = orgId });
                 deleteCount = db.Deleteable<organizationstructure>().In(1).ExecuteCommand();
-                re.code = 8;
+               re.code = 0;
                 re.message = "删除成功";
                 re.data = deleteCount > 0;
                 re.error = null;

@@ -89,8 +89,8 @@ namespace SmartConv.Controllers
                     .ToList();
 
 
-                re.code = 1;
-                re.message = "请求成功";
+                re.code = 0;
+                re.message = "success";
                 re.data = result;
                 re.error = null;
                 return Ok(re);
@@ -120,8 +120,8 @@ namespace SmartConv.Controllers
             try { 
             int i = await db.Insertable(s).ExecuteCommandAsync(); //都是参数化实现
 
-                re.code = 14;
-                re.message = "注册成功";
+                re.code = 0;
+                re.message = "success";
                 re.data = i > 0;
                 re.error = null;
                 return Ok(re);
@@ -184,8 +184,8 @@ namespace SmartConv.Controllers
             }
 
 
-                re.code = 6;
-                re.message = "添加成功";
+              re.code = 0;
+                re.message = "success";
                 re.data = i > 0;
                 re.error = null;
                 return Ok(re);
@@ -241,8 +241,8 @@ namespace SmartConv.Controllers
             }
 
 
-                re.code = 7;
-                re.message = "修改成功";
+                re.code = 0;
+                re.message = "success";
                 re.data = i > 0;
                 re.error = null;
                 return Ok(re);
@@ -277,8 +277,8 @@ namespace SmartConv.Controllers
                .Where(it => it.SId == s.SId)
               .ExecuteCommand();
 
-                re.code = 16;
-                re.message = "启用成功";
+                re.code = 0;
+                re.message = "success";
                 re.data = result > 0;
                 re.error = null;
                 return Ok(re);
@@ -287,7 +287,7 @@ namespace SmartConv.Controllers
             {
 
 
-                re.code = 17;
+                re.code = 0;
                 re.message = "启用失败";
                 re.data = null;
                 re.error = ex.ToString();
@@ -314,8 +314,8 @@ namespace SmartConv.Controllers
                .Where(it => it.SId == s.SId)
               .ExecuteCommand();
 
-                re.code = 7;
-                re.message = "修改成功";
+             re.code = 0;
+                re.message = "success";
                 re.data = result > 0;
                 re.error = null;
                 return Ok(re);
@@ -350,8 +350,8 @@ namespace SmartConv.Controllers
                     staffrole so = new staffrole() { StaffId = s.staffid, RoleId = o };
                     i = await db.Insertable(s).ExecuteCommandAsync(); //都是参数化实现
                 }
-                re.code = 20;
-                re.message = "设置成功";
+                re.code = 0;
+                re.message = "success";
                 re.data = i > 0;
                 re.error = null;
                 return Ok(re);
