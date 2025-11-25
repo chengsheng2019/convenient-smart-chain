@@ -7,7 +7,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.22" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\SmartConv.IServices\SmartConv.IServices.csproj" />
+    <ProjectReference Include="..\SmartConvModel\SmartConvModel.csproj" />
   </ItemGroup>
 
 </Project>
