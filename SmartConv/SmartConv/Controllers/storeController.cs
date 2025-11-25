@@ -38,8 +38,9 @@ namespace SmartConv.Controllers
         public async Task<object> Getstore(int OrgId = 0, string name = "", int page = 1, int limit = 10)
 
         {
-        
-            string sql = $@"
+            try
+            {
+                string sql = $@"
            WITH RECURSIVE RecursiveNodes AS (
            -- 锚点：直接子节点
          SELECT * FROM organizationstructure WHERE ParentId = @ParentId
@@ -51,15 +52,24 @@ namespace SmartConv.Controllers
      -- 主查询（关键！必须添加，否则语法不完整）
      SELECT * FROM RecursiveNodes;  -- 从CTE中查询结果
    ";
-            // 执行查询
-            var childOrgs = db.Ado.SqlQuery<int>(sql, new { ParentId = OrgId }).ToList();
-            var result = db.Queryable<organizationstructure, store>((org, s) =>
-                // 关联条件：员工的OrgId = 机构的Id
-                org.Id == s.OrgId
-                // 筛选条件：只包含子机构（机构Id在childOrgIds中）
-                && childOrgs.Contains(org.Id)
-            ).ToList();
-            return result;
+                // 执行查询
+                var childOrgs = db.Ado.SqlQuery<int>(sql, new { ParentId = OrgId }).ToList();
+                var result = db.Queryable<organizationstructure, store>((org, s) =>
+                    // 关联条件：员工的OrgId = 机构的Id
+                    org.Id == s.OrgId
+                    // 筛选条件：只包含子机构（机构Id在childOrgIds中）
+                    && childOrgs.Contains(org.Id)
+                ).ToList();
+                return result;
+            }
+            catch (Exception ex)
+            {
+                re.code = 2;
+                re.message = "服务器内部错误";
+                re.data = null;
+                re.error = ex.ToString();
+                return Ok(re);
+            }
         }
         /// <summary>
         /// 删除门店
@@ -70,8 +80,19 @@ namespace SmartConv.Controllers
         [Route("Deletestore")]
         public async Task<object> Deletestore(int id)
         {
-            var result = await db.Deleteable<store>(new store() { SId = id }).ExecuteCommandAsync();
-            return result;
+            try
+            {
+                var result = await db.Deleteable<store>(new store() { SId = id }).ExecuteCommandAsync();
+                return result;
+            }
+            catch (Exception ex)
+            {
+                re.code = 11;
+                re.message = "删除失败";
+                re.data = null;
+                re.error = ex.ToString();
+                return Ok(re);
+            }
         }
         /// <summary>
         /// 添加门店
@@ -82,8 +103,19 @@ namespace SmartConv.Controllers
         [Route("Addstore")]
         public async Task<object> Addstore([FromBody] store store)
         {
-            var result = await db.Insertable(store).ExecuteCommandAsync();
-            return result;
+            try
+            {
+                var result = await db.Insertable(store).ExecuteCommandAsync();
+                return result;
+            }
+            catch (Exception ex)
+            {
+                re.code = 9;
+                re.message = "添加失败";
+                re.data = null;
+                re.error = ex.ToString();
+                return Ok(re);
+            }
         }
         /// <summary>
         /// 修改门店
@@ -104,7 +136,7 @@ namespace SmartConv.Controllers
                 catch (Exception ex)
                 {
 
-                    re.code = 500;
+                    re.code = 2;
                     re.message = "服务器内部错误";
                     re.data = null;
                     re.error = ex.ToString();

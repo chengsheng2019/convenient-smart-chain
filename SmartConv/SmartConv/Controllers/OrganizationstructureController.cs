@@ -31,8 +31,8 @@ namespace SmartConv.Controllers
             try
             {
                 var list = await db.Queryable<organizationstructure>().ToListAsync();
-                re.code = 0;
-                re.message = "success";
+                re.code = 1;
+                re.message = "请求成功";
                 re.data = list;
                 re.error = null;
                 return Ok(re);
@@ -40,10 +40,10 @@ namespace SmartConv.Controllers
             catch (Exception ex)
             {
 
-                re.code = 500;
-                re.message = "success";
-                re.data = ex.ToString();
-                re.error = "服务器内部错误";
+                re.code = 2;
+                re.message = "服务器内部错误";
+                re.data = null;
+                re.error = ex.ToString();
                 return Ok(re);
 
             }
@@ -60,8 +60,8 @@ namespace SmartConv.Controllers
             try
             {
                 int i = await db.Insertable(o).ExecuteCommandAsync(); //都是参数化实现
-                re.code = 0;
-                re.message = "success";
+                re.code = 6;
+                re.message = "添加成功";
                 re.data = i > 0;
                 re.error = null;
                 return Ok(re);
@@ -69,10 +69,10 @@ namespace SmartConv.Controllers
             catch (Exception ex)
             {
 
-                re.code = 500;
-                re.message = "success";
-                re.data = ex.ToString();
-                re.error = "服务器内部错误";
+                re.code = 9;
+                re.message = "添加失败";
+                re.data = null;
+                re.error = ex.ToString();
                 return Ok(re);
 
             }
@@ -93,16 +93,16 @@ namespace SmartConv.Controllers
                 var list = await db.Queryable<role>().Where(r => r.Name == name).FirstAsync();
                 if (list == null)
                 {
-                    re.code = 0;
-                    re.message = "success";
+                    re.code = 1;
+                    re.message = "请求成功";
                     re.data = false;
                     re.error = null;
                     return Ok(re);
                 }
                 else
                 {
-                    re.code = 0;
-                    re.message = "success";
+                    re.code = 1;
+                    re.message = "请求成功";
                     re.data = true;
                     re.error = null;
                     return Ok(re);
@@ -110,10 +110,10 @@ namespace SmartConv.Controllers
             }
             catch (Exception ex)
             {
-                re.code = 500;
-                re.message = "success";
-                re.data = ex.ToString();
-                re.error = "服务器内部错误";
+                re.code = 2;
+                re.message = "服务器内部错误";
+                re.data = null;
+                re.error = ex.ToString();
                 return Ok(re);
 
             }
@@ -131,19 +131,19 @@ namespace SmartConv.Controllers
             try
             {
                 int i = await db.Updateable(o).ExecuteCommandAsync(); //都是参数化实现
-                re.code = 0;
-                re.message = "success";
+                re.code = 7;
+                re.message = "修改成功";
                 re.data = i > 0;
                 re.error = null;
-            return Ok(re);
+                return Ok(re);
             }
             catch (Exception ex)
             {
 
-                re.code = 500;
-                re.message = "success";
-                re.data = ex.ToString();
-                re.error = "服务器内部错误";
+                re.code = 10;
+                re.message = "修改失败";
+                re.data = null;
+                re.error = ex.ToString();
                 return Ok(re);
 
             }
@@ -180,8 +180,8 @@ namespace SmartConv.Controllers
                 // 使用异步方法执行，参数化查询避免注入
                 var deleteCount = await db.Ado.ExecuteCommandAsync(deleteSql, new { ParentId = orgId });
                 deleteCount = db.Deleteable<organizationstructure>().In(1).ExecuteCommand();
-                re.code = 0;
-                re.message = "success";
+                re.code = 8;
+                re.message = "删除成功";
                 re.data = deleteCount > 0;
                 re.error = null;
                 return Ok(re);
@@ -189,10 +189,10 @@ namespace SmartConv.Controllers
             catch (Exception ex)
             {
 
-                re.code = 500;
-                re.message = "success";
-                re.data = ex.ToString();
-                re.error = "服务器内部错误";
+                re.code = 11;
+                re.message = "删除失败";
+                re.data = null;
+                re.error = ex.ToString();
                 return Ok(re);
 
             }

@@ -38,7 +38,7 @@ namespace SmartConv.Controllers
                 if (list == null)
                 {
                     re.code = 0;
-                    re.message = "success";
+                    re.message = "请求成功";
                     re.data = false;
                     re.error = null;
                     return Ok(re);
@@ -46,7 +46,7 @@ namespace SmartConv.Controllers
                 else
                 {
                     re.code = 0;
-                    re.message = "success";
+                    re.message = "请求成功";
                     re.data = true;
                     re.error = null;
                     return Ok(re);
@@ -54,10 +54,10 @@ namespace SmartConv.Controllers
             }
             catch (Exception ex)
             {
-                re.code = 500;
-                re.message = "success";
-                re.data = ex.ToString();
-                re.error = "服务器内部错误";
+                re.code = 2;
+                re.message = "服务器内部错误";
+                re.data = null;
+                re.error = ex.ToString();
                 return Ok(re);
 
             }
@@ -74,8 +74,8 @@ namespace SmartConv.Controllers
             try
             {
                 var list = await db.Queryable<role>().ToListAsync();
-                re.code = 0;
-                re.message = "success";
+                re.code = 1;
+                re.message = "请求成功";
                 re.data = list;
                 re.error = null;
                 return Ok(re);
@@ -83,10 +83,10 @@ namespace SmartConv.Controllers
             }
             catch (Exception ex)
             {
-                re.code = 500;
-                re.message = "success";
-                re.data = ex.ToString();
-                re.error = "服务器内部错误";
+                re.code = 2;
+                re.message = "服务器内部错误";
+                re.data = null;
+                re.error = ex.ToString();
                 return Ok(re);
 
             }
@@ -103,8 +103,8 @@ namespace SmartConv.Controllers
             try
             {
                 int i = await db.Insertable(o).ExecuteCommandAsync(); //都是参数化实现
-                re.code = 0;
-                re.message = "success";
+                re.code = 6;
+                re.message = "添加成功";
                 re.data = i > 0;
                 re.error = null;
                 return Ok(re);
@@ -112,10 +112,10 @@ namespace SmartConv.Controllers
             }
             catch (Exception ex)
             {
-                re.code = 500;
-                re.message = "success";
-                re.data = ex.ToString();
-                re.error = "服务器内部错误";
+                re.code = 9;
+                re.message = "添加失败";
+                re.data = null;
+                re.error = ex.ToString();
                 return Ok(re);
 
             }
@@ -132,8 +132,8 @@ namespace SmartConv.Controllers
             try
             {
                 int i = await db.Updateable(o).ExecuteCommandAsync(); //都是参数化实现
-                re.code = 0;
-                re.message = "success";
+                re.code = 7;
+                re.message = "修改成功";
                 re.data = i > 0;
                 re.error = null;
                 return Ok(re);
@@ -141,10 +141,10 @@ namespace SmartConv.Controllers
             }
             catch (Exception ex)
             {
-                re.code = 500;
-                re.message = "success";
-                re.data = ex.ToString();
-                re.error = "服务器内部错误";
+                re.code = 10;
+                re.message = "修改失败";
+                re.data = null;
+                re.error = ex.ToString();
                 return Ok(re);
 
             }
@@ -162,8 +162,8 @@ namespace SmartConv.Controllers
             try
             {
                 int i = db.Deleteable<role>().In(1).ExecuteCommand();
-                re.code = 0;
-                re.message = "success";
+                re.code = 8;
+                re.message = "删除成功";
                 re.data = i > 0;
                 re.error = null;
                 return Ok(re);
@@ -171,10 +171,10 @@ namespace SmartConv.Controllers
             }
             catch (Exception ex)
             {
-                re.code = 500;
-                re.message = "success";
-                re.data = ex.ToString();
-                re.error = "服务器内部错误";
+                re.code = 11;
+                re.message = "删除失败";
+                re.data = null;
+                re.error = ex.ToString();
                 return Ok(re);
 
             }
@@ -198,8 +198,8 @@ namespace SmartConv.Controllers
                     roleresourcemodule so = new roleresourcemodule() { RoleId = s.rid, ResourceModuleId = o };
                     i = await db.Insertable(s).ExecuteCommandAsync(); //都是参数化实现
                 }
-                re.code = 0;
-                re.message = "success";
+                re.code = 6;
+                re.message = "添加成功";
                 re.data = i > 0;
                 re.error = null;
                 return Ok(re);
@@ -207,10 +207,10 @@ namespace SmartConv.Controllers
             }
             catch (Exception ex)
             {
-                re.code = 500;
-                re.message = "success";
-                re.data = ex.ToString();
-                re.error = "服务器内部错误";
+                re.code = 9;
+                re.message = "添加失败";
+                re.data = null;
+                re.error = ex.ToString();
                 return Ok(re);
 
             }
@@ -241,8 +241,8 @@ namespace SmartConv.Controllers
                  .Any() // 存在关联则返回 true，否则 false
          })
          .ToList();
-                re.code = 0;
-                re.message = "success";
+                re.code = 7;
+                re.message = "修改成功";
                 re.data = result;
                 re.error = null;
                 return Ok(re);
@@ -250,10 +250,10 @@ namespace SmartConv.Controllers
             }
             catch (Exception ex)
             {
-                re.code = 500;
-                re.message = "success";
-                re.data = ex.ToString();
-                re.error = "服务器内部错误";
+                re.code = 10;
+                re.message = "修改失败";
+                re.data = null;
+                re.error = ex.ToString();
                 return Ok(re);
 
             }

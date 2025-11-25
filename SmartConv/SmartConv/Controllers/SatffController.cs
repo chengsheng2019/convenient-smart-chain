@@ -40,9 +40,11 @@ namespace SmartConv.Controllers
         [Route("GetStaffByOrganizationstructure")]
         public async Task<object> GetStaffByOrganizationstructure(int page = 1, int limit = 10, int OrgId = 0, string UserName = "", int Approved = 0)
         {
-            //   
-            // 完整SQL：定义CTE后，必须有主查询（SELECT ... FROM RecursiveNodes）
-            string sql = $@"
+            try
+            {
+                //   
+                // 完整SQL：定义CTE后，必须有主查询（SELECT ... FROM RecursiveNodes）
+                string sql = $@"
         WITH RECURSIVE RecursiveNodes AS (
             -- 锚点：直接子节点
             SELECT * FROM organizationstructure WHERE ParentId = @ParentId
@@ -55,44 +57,54 @@ namespace SmartConv.Controllers
         SELECT * FROM RecursiveNodes;  -- 从CTE中查询结果
         ";
 
-            // 执行查询
-            var childOrgs = db.Ado.SqlQuery<organizationstructure>(sql, new { ParentId = OrgId }).ToList();
+                // 执行查询
+                var childOrgs = db.Ado.SqlQuery<organizationstructure>(sql, new { ParentId = OrgId }).ToList();
 
-            // 2. 提取子机构ID列表（用于筛选员工）
-            var childOrgIds = childOrgs.Select(o => o.Id).ToList();
+                // 2. 提取子机构ID列表（用于筛选员工）
+                var childOrgIds = childOrgs.Select(o => o.Id).ToList();
 
-            // 3. 关联查询：子机构信息 + 对应的员工信息
-            var result = db.Queryable<organizationstructure, staff, staff_organizationstructure>((org, s, so) =>
-                    // 关联条件：员工的OrgId = 机构的Id
-                    so.OrgId == org.Id
-                    // 筛选条件：只包含子机构（机构Id在childOrgIds中）
-                    && childOrgIds.Contains(org.Id) && so.SId == s.SId
-                ).Where((org, s) => ((UserName == "") || (s.UserName.Contains(UserName))) && ((Approved == 0) || (s.Approved == Approved)))
-                // 选择需要的字段（机构信息 + 员工信息）
-                .Select((org, s) => new
-                {
-                    // 机构字段
-                    //OrgId = o.Id,
-                    OrgName = org.Name,
-                    OrgParentId = org.ParentId,
-                    // 员工字段
-                    StaffId = s.SId,
-                    UserName = s.UserName,
-                    PhoneNum = s.PhoneNum,
-                    Email = s.Email,
-                    Sex = s.Sex,
-                    Approved = s.Approved
-                    // 其他需要的字段（如职位、入职日期等）
-                })
-                .ToList();
+                // 3. 关联查询：子机构信息 + 对应的员工信息
+                var result = db.Queryable<organizationstructure, staff, staff_organizationstructure>((org, s, so) =>
+                        // 关联条件：员工的OrgId = 机构的Id
+                        so.OrgId == org.Id
+                        // 筛选条件：只包含子机构（机构Id在childOrgIds中）
+                        && childOrgIds.Contains(org.Id) && so.SId == s.SId
+                    ).Where((org, s) => ((UserName == "") || (s.UserName.Contains(UserName))) && ((Approved == 0) || (s.Approved == Approved)))
+                    // 选择需要的字段（机构信息 + 员工信息）
+                    .Select((org, s) => new
+                    {
+                        // 机构字段
+                        //OrgId = o.Id,
+                        OrgName = org.Name,
+                        OrgParentId = org.ParentId,
+                        // 员工字段
+                        StaffId = s.SId,
+                        UserName = s.UserName,
+                        PhoneNum = s.PhoneNum,
+                        Email = s.Email,
+                        Sex = s.Sex,
+                        Approved = s.Approved
+                        // 其他需要的字段（如职位、入职日期等）
+                    })
+                    .ToList();
 
 
-            re.code = 0;
-            re.message = "success";
-            re.data = result;
-            re.error = null;
-            return Ok(re);
+                re.code = 1;
+                re.message = "请求成功";
+                re.data = result;
+                re.error = null;
+                return Ok(re);
+            }
+            catch (Exception ex)
+            {
 
+                re.code = 2;
+                re.message = "服务器内部错误";
+                re.data = null;
+                re.error = ex.ToString();
+                return Ok(re);
+
+            }
 
         }
         /// <summary>
@@ -105,13 +117,27 @@ namespace SmartConv.Controllers
 
         public async Task<IActionResult> Register(staff s)
         {
+            try { 
             int i = await db.Insertable(s).ExecuteCommandAsync(); //都是参数化实现
 
-            re.code = 0;
-            re.message = "success";
-            re.data = i > 0;
-            re.error = null;
-            return Ok(re);
+                re.code = 14;
+                re.message = "注册成功";
+                re.data = i > 0;
+                re.error = null;
+                return Ok(re);
+
+            }
+
+            catch (Exception ex)
+            {
+
+                re.code = 15;
+                re.message = "注册失败";
+                re.data = null;
+                re.error = ex.ToString();
+                return Ok(re);
+
+            }
 
         }
         /// <summary>
@@ -124,6 +150,7 @@ namespace SmartConv.Controllers
 
         public async Task<IActionResult> AddStaff(AddStaff sa)
         {
+            try { 
             string pwd = encryptHelper.Encode(sa.PassWord);
             staff s = new staff()
             {
@@ -157,17 +184,30 @@ namespace SmartConv.Controllers
             }
 
 
-            re.code = 0;
-            re.message = "success";
-            re.data = i > 0;
-            re.error = null;
-            return Ok(re);
+                re.code = 6;
+                re.message = "添加成功";
+                re.data = i > 0;
+                re.error = null;
+                return Ok(re);
+            }
+
+            catch (Exception ex)
+            {
+
+                re.code = 9;
+                re.message = "添加失败";
+                re.data = null;
+                re.error = ex.ToString();
+                return Ok(re);
+
+            }
         }
         [HttpPut]
         [Route("UpdateStaff")]
 
         public async Task<IActionResult> UpdateStaff(AddStaff sa)
         {
+            try { 
             string pwd = encryptHelper.Encode(sa.PassWord);
             staff s = new staff()
             {
@@ -201,11 +241,23 @@ namespace SmartConv.Controllers
             }
 
 
-            re.code = 0;
-            re.message = "success";
-            re.data = i > 0;
-            re.error = null;
-            return Ok(re);
+                re.code = 7;
+                re.message = "修改成功";
+                re.data = i > 0;
+                re.error = null;
+                return Ok(re);
+
+            }
+            catch (Exception ex)
+            {
+
+                re.code = 10;
+                re.message = "修改错误";
+                re.data = null;
+                re.error = ex.ToString();
+                return Ok(re);
+
+            }
         }
         /// <summary>
         /// 设置启用禁用
@@ -225,8 +277,8 @@ namespace SmartConv.Controllers
                .Where(it => it.SId == s.SId)
               .ExecuteCommand();
 
-                re.code = 0;
-                re.message = "success";
+                re.code = 16;
+                re.message = "启用成功";
                 re.data = result > 0;
                 re.error = null;
                 return Ok(re);
@@ -234,10 +286,11 @@ namespace SmartConv.Controllers
             catch (Exception ex)
             {
 
-                re.code = 500;
-                re.message = "success";
-                re.data = ex.ToString();
-                re.error = "服务器内部错误";
+
+                re.code = 17;
+                re.message = "启用失败";
+                re.data = null;
+                re.error = ex.ToString();
                 return Ok(re);
 
             }
@@ -261,8 +314,8 @@ namespace SmartConv.Controllers
                .Where(it => it.SId == s.SId)
               .ExecuteCommand();
 
-                re.code = 0;
-                re.message = "success";
+                re.code = 7;
+                re.message = "修改成功";
                 re.data = result > 0;
                 re.error = null;
                 return Ok(re);
@@ -270,10 +323,11 @@ namespace SmartConv.Controllers
             catch (Exception ex)
             {
 
-                re.code = 500;
-                re.message = "success";
-                re.data = ex.ToString();
-                re.error = "服务器内部错误";
+
+                re.code = 10;
+                re.message = "修改失败";
+                re.data = null;
+                re.error = ex.ToString();
                 return Ok(re);
             }
 
@@ -296,8 +350,8 @@ namespace SmartConv.Controllers
                     staffrole so = new staffrole() { StaffId = s.staffid, RoleId = o };
                     i = await db.Insertable(s).ExecuteCommandAsync(); //都是参数化实现
                 }
-                re.code = 0;
-                re.message = "success";
+                re.code = 20;
+                re.message = "设置成功";
                 re.data = i > 0;
                 re.error = null;
                 return Ok(re);
@@ -305,10 +359,11 @@ namespace SmartConv.Controllers
             catch (Exception ex)
             {
 
-                re.code = 500;
-                re.message = "success";
-                re.data = ex.ToString();
-                re.error = "服务器内部错误";
+
+                re.code = 21;
+                re.message = "设置失败";
+                re.data = null;
+                re.error = ex.ToString();
                 return Ok(re);
             }
         }

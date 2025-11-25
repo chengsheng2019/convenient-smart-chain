@@ -62,7 +62,7 @@ namespace SmartConv.Controllers
                     //登录成功判断是否有权限
                     if (staff.DelFlag == 0)
                     {
-                        re.code =1;
+                        re.code = 3;
                         re.message = "该账号被禁用";
                         re.data = "";
                         re.error = null;
@@ -70,7 +70,7 @@ namespace SmartConv.Controllers
                     }
                     else if (staff.Approved != 1)
                     {
-                        re.code =2;
+                        re.code = 4;
                         re.message = "该账号待审核中";
                         re.data = "";
                         re.error = null;
@@ -82,9 +82,9 @@ namespace SmartConv.Controllers
                         string token;
                         if (auth.IsAuthenticated(staff, out token))
                         {
-                            re.code = 0;
-                            re.message = "success";
-                            re.data = new { data=staff,token=token};
+                            re.code = 1;
+                            re.message = "请求成功";
+                            re.data = new { data = staff, token = token };
                             re.error = null;
                             return Ok(re);
 
@@ -93,13 +93,13 @@ namespace SmartConv.Controllers
                         {
                             return Ok(1);
                         }
-                        
+
                     }
 
                 }
                 else
                 {
-                    re.code = -1;
+                    re.code = 5;
                     re.message = "用户名或密码错误";
                     re.data = null;
                     re.error = null;
