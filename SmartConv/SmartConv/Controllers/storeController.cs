@@ -11,7 +11,7 @@ namespace SmartConv.Controllers
     [Route("store")]
     [ApiController]
     [EnableCors("any")]
-
+    [ApiExplorerSettings(GroupName = "v1")]
     public class storeController : ControllerBase
     {
         public readonly ISqlSugarClient db;//链接数据库
