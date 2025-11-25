@@ -25,14 +25,15 @@ namespace SmartConv.Controllers
         /// </summary>
         /// <param name="tableName">英文的表名</param>
         /// <returns></returns>
-        [HttpGet]     
+        [HttpGet]
         [Route("GetAllCategoryitems")]
-        public async Task<object> GetAllCategoryitems(string tableName="")
+        public async Task<object> GetAllCategoryitems(string tableName = "")
         {
-            try { 
-            var list = await db.Queryable<categoryitems>().Where(c=>(c.C_Category==tableName)||(tableName=="")).ToListAsync();
-            return list;
-        }
+            try
+            {
+                var list = await db.Queryable<categoryitems>().Where(c => (c.C_Category == tableName) || (tableName == "")).ToListAsync();
+                return list;
+            }
             catch (Exception ex)
             {
 
@@ -42,7 +43,7 @@ namespace SmartConv.Controllers
                 re.error = ex.ToString();
                 return Ok(re);
 
-    }
-}
+            }
+        }
     }
 }
