@@ -1,8 +1,12 @@
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using SmartConv.IServices;
 using SmartConv.Services;
+using SmartConvModel.Model;
 using SqlSugar;
 using System.Reflection;
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -76,6 +80,33 @@ builder.Services.AddSwaggerGen(c => {
     c.IncludeXmlComments(xmlPath);
 });
 
+
+
+//token身份验证
+builder.Services.Configure<TokenManagement>(builder.Configuration.GetSection("tokenManagement"));
+var token = builder.Configuration.GetSection("tokenManagement").Get<TokenManagement>();
+
+builder.Services.AddAuthentication(x =>
+{
+    x.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+    x.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+}).AddJwtBearer(x =>
+{
+    x.RequireHttpsMetadata = false;
+    x.SaveToken = true;
+    x.TokenValidationParameters = new TokenValidationParameters
+    {
+        ValidateIssuerSigningKey = true,
+        IssuerSigningKey = new SymmetricSecurityKey(Encoding.ASCII.GetBytes(token.Secret)),
+        ValidIssuer = token.Issuer,
+        ValidAudience = token.Audience,
+        ValidateIssuer = false,
+        ValidateAudience = false
+    };
+});
+
+builder.Services.AddSingleton<IAuthenticateService, TokenAuthenticationService>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -104,6 +135,7 @@ app.UseSwaggerUI(c =>
 app.UseCors("any");			//配置Cors中间件，且策略名称需与前面定义的名称保持一致						
 
 app.UseHttpsRedirection();
+app.UseAuthentication();//授权
 
 app.UseAuthorization();
 
